@@ -1,0 +1,5 @@
+Manrope and Space Grotesk are self-hosted font resources reused from the task's previously downloaded licensed font binaries. They are not fetched from Google by visitors.
+Upstream family repositories in the Google Fonts collection:
+https://github.com/google/fonts/tree/main/ofl/manrope
+https://github.com/google/fonts/tree/main/ofl/spacegrotesk
+See Manrope-OFL.txt and Space-Grotesk-OFL.txt for the original copyright notices and SIL Open Font License terms. No font is sold separately or renamed as a new font family.

@@ -1,0 +1,9 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+.vitepress/theme/.check-*
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*

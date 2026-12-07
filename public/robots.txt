@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sugargoo-spreadsheet-2027.com/sitemap.xml

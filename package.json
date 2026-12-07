@@ -1,0 +1,16 @@
+{
+  "name": "sugargoo-spreadsheet-2027",
+  "version": "1.0.0",
+  "description": "Independent English Sugargoo 2027 design journal and product-discovery navigation.",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "check": "python3 scripts/check_site.py && node scripts/check_interactions.mjs",
+    "check:http": "python3 scripts/check_http.py"
+  },
+  "devDependencies": { "sharp": "^0.35.3", "vitepress": "^1.0.0", "vue": "^3.4.0" },
+  "packageManager": "pnpm@10.15.1",
+  "engines": { "node": "22.x" }
+}
