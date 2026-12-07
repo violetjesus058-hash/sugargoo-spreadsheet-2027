@@ -273,16 +273,16 @@
 .journal-home .note-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
-  align-items: start;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 0 26px;
+  align-items: stretch;
 }
 
-.journal-home .note-card:nth-child(2) {
-  margin-top: 48px;
-}
-
-.journal-home .note-card:nth-child(3) {
-  margin-top: 18px;
+.journal-home .note-card {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  min-width: 0;
 }
 
 .journal-home .note-image-link {
@@ -318,6 +318,9 @@
 }
 
 .journal-home .note-copy {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
   padding-top: 21px;
 }
 
@@ -358,6 +361,8 @@
 }
 
 .journal-home .note-copy > .text-link {
+  align-self: end;
+  justify-self: start;
   font-size: 0.8rem;
 }
 
@@ -539,7 +544,7 @@
   }
 
   .journal-home .note-grid {
-    gap: 20px;
+    column-gap: 20px;
   }
 
   .journal-home .reading-strip {
@@ -611,7 +616,7 @@
   }
 
   .journal-home .note-grid {
-    gap: 18px;
+    column-gap: 18px;
   }
 
   .journal-home .note-card h3 {
@@ -717,15 +722,18 @@
 
   .journal-home .note-grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     gap: 34px;
   }
 
-  .journal-home .note-card:nth-child(2),
-  .journal-home .note-card:nth-child(3) {
-    margin-top: 0;
+  .journal-home .note-card {
+    display: block;
+    grid-row: auto;
   }
 
   .journal-home .note-copy {
+    display: block;
+    grid-row: auto;
     padding-top: 18px;
   }
 

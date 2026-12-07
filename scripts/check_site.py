@@ -692,6 +692,11 @@ def source_css_checks():
     combined = '\n'.join(sources.values())
     require(re.search(r'minmax\(\s*0\s*,', combined) and re.search(r'flex-wrap\s*:\s*wrap', combined), 'Missing minmax(0, ...) / flex-wrap responsive safeguards')
     require(re.search(r'min-width\s*:\s*0', sources['shell.css']), 'Missing shrink-safe shell source rule')
+    home_css = sources['home.css']
+    require('.note-card:nth-child' not in home_css, 'Reading Room must not stagger individual cards')
+    require(re.search(r'grid-template-rows\s*:\s*auto auto auto 1fr auto', home_css), 'Missing shared Reading Room content rows')
+    require(home_css.count('grid-template-rows: subgrid') == 2, 'Card and text wrapper must share Reading Room rows')
+    require(re.search(r'\.journal-home \.note-card\s*\{\s*display:\s*block;\s*grid-row:\s*auto;', home_css), 'Mobile cards must return to natural block flow')
     for name in ('shell.css', 'home.css'):
         require(re.search(r'min-height\s*:\s*4[4-9]px', sources[name]), f'{name}: missing touch-target source rule')
     for text in sources.values():
