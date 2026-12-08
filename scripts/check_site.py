@@ -297,6 +297,15 @@ def metadata_checks(project):
         require(meta_value(doc, 'og:image', True) == meta_value(doc, 'twitter:image'), f'{route}: inconsistent social image')
         require(len(meta_value(doc, 'og:image:alt', True).split()) >= 4, f'{route}: missing social image alt')
         require(doc.one('html').attrs.get('lang', '').startswith('en'), f'{route}: missing English language declaration')
+        verification = [node for node in doc.all('meta') if node.attrs.get('name') == 'google-site-verification']
+        if route == '/':
+            require(len(verification) == 1, 'Homepage must have exactly one Google verification meta')
+            require(verification[0].attrs.get('content') == '7a3E-SOTCWDOclRmexuS0R0ESuO57eoLfc9DrK-4GRM', 'Wrong Google verification value')
+            require(verification[0].parent.tag == 'head', 'Google verification must be inside head')
+            html = project.html[route]
+            require(html.index('name="google-site-verification"') < html.index('</head>') < html.index('<body'), 'Google verification must precede the first body')
+        else:
+            require(not verification, f'{route}: homepage-only Google verification leaked to an inner page')
         for meta in doc.all('meta'):
             if meta.attrs.get('name', '').lower() == 'robots':
                 require('noindex' not in meta.attrs.get('content', '').lower(), f'{route}: content route is noindex')
@@ -306,6 +315,7 @@ def metadata_checks(project):
     for name, values in [('title', titles), ('description', descriptions), ('canonical', canonicals)]:
         require(len(set(values)) == 8, f'Content routes must have eight unique {name}s')
     require(titles and normalized(project.docs['/'].one('title').text()).startswith(SITE_NAME), 'Homepage title must lead with the site name/year')
+    require(not any(node.attrs.get('name') == 'google-site-verification' for node in project.not_found.all('meta')), '404 must not contain homepage Google verification')
 
 
 def schema_objects(doc):
